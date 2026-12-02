@@ -818,7 +818,40 @@ const LevelSelect = {
             grid.innerHTML = '<p style="text-align:center;color:var(--color-text-secondary);padding:2rem;">Seviyeler yuklenemedi. Sayfayi yenileyin.</p>';
             return;
         }
+        // Bolum basliklari: level.section alani yoksa "HTML" bolumu sayilir
+        const sectionMeta = {
+            HTML: {
+                title: "HTML Bolumu",
+                desc: "Etiketlerle sayfanin yapini kurmayi ogren",
+            },
+            CSS: {
+                title: "CSS Bolumu",
+                desc: "Sayfaya stil, renk ve duzen vermeyi ogren",
+            },
+        };
+        let activeSection = null;
+
         LEVELS.forEach((level) => {
+            const section = level.section || "HTML";
+            if (section !== activeSection) {
+                activeSection = section;
+                const meta = sectionMeta[section] || {
+                    title: section,
+                    desc: "",
+                };
+                const header = document.createElement("div");
+                header.className = "level-section-header";
+                header.innerHTML = `
+                    <h3 class="level-section-title">${UI.escapeHtml(
+                        meta.title
+                    )}</h3>
+                    <p class="level-section-description">${UI.escapeHtml(
+                        meta.desc
+                    )}</p>
+                `;
+                grid.appendChild(header);
+            }
+
             const isCompleted = GameState.isLevelCompleted(level.id);
             const stars = GameState.getLevelStars(level.id);
             const isLocked =
@@ -999,7 +1032,8 @@ const Game = {
                 this.renderCodeFill(question, questionArea, answerArea);
                 break;
             case "code-write":
-                // Kod yazma ekranina yonlendir
+            case "style-fix":
+                // Kod yazma / stil duzeltme ekranina yonlendir
                 this.openCodeEditor(question);
                 return;
             case "code-fix":
@@ -1151,8 +1185,10 @@ const Game = {
         let optionsHtml =
             '<p style="color: var(--color-text-secondary); margin-bottom: var(--space-md);">Kod kac hatali satir iceriyor?</p>';
         optionsHtml += '<div class="options-grid">';
+        // Hata yoksa dogru cevap "0 hata" olacagi icin 0 secenegi de eklenir
+        const startErrors = question.errors.length === 0 ? 0 : 1;
         const maxErrors = Math.min(question.errors.length + 2, 5);
-        for (let i = 1; i <= maxErrors; i++) {
+        for (let i = startErrors; i <= maxErrors; i++) {
             optionsHtml += `
                 <div class="option-card" data-index="${i}" role="button" tabindex="0">
                     <span class="option-letter">${i}</span>
@@ -1383,6 +1419,7 @@ const Game = {
         if (question.type === "code-fill") return "yanlis-doldurma";
         if (question.type === "code-fix") return "hata-bulma";
         if (question.type === "code-write") return "kod-yazma";
+        if (question.type === "style-fix") return "stil-duzeltme";
         if (question.type === "predict") return "yanlis-tahmin";
         return "yanlis-secim";
     },
@@ -1464,6 +1501,18 @@ const Game = {
     },
 
     // Kod editörünü aç
+    // Sorunun editorde hazir gelmesi gereken baslangic kodu (style-fix)
+    getStarterCode(question) {
+        if (
+            question &&
+            question.type === "style-fix" &&
+            Array.isArray(question.starter)
+        ) {
+            return question.starter.join("\n");
+        }
+        return "";
+    },
+
     openCodeEditor(question) {
         Screens.show("code-editor");
 
@@ -1486,11 +1535,16 @@ const Game = {
 
         taskEl.innerHTML = taskHtml;
 
-        // Editoru sifirla
+        // Editoru sifirla (style-fix sorularinda baslangic kodu hazir gelir)
         const textarea = document.getElementById("code-input");
-        textarea.value = "";
+        const starter = this.getStarterCode(question);
+        textarea.value = starter;
         Editor.updateLineNumbers();
-        Preview.clear();
+        if (starter) {
+            Preview.update(starter);
+        } else {
+            Preview.clear();
+        }
 
         // Ipucu butonunu ayarla
         document.getElementById("btn-hint-editor").onclick = () => {
@@ -1502,7 +1556,12 @@ const Game = {
     checkCode() {
         const question =
             this.currentLevel.questions[this.currentQuestionIndex];
-        if (!question || question.type !== "code-write") return;
+        if (
+            !question ||
+            (question.type !== "code-write" &&
+                question.type !== "style-fix")
+        )
+            return;
 
         const code = document.getElementById("code-input").value.trim();
 
@@ -1513,12 +1572,19 @@ const Game = {
         }
 
         let isCorrect = true;
-        const validation = question.validation;
+        const validation = question.validation || {};
+
+        // HTML etiketleri birebir, CSS kurallari bosluga duyarsiz eslesir
+        const matchItem = (item) => {
+            const plain = String(item);
+            if (plain.includes("<")) return code.includes(plain);
+            return code.replace(/\s+/g, "").includes(plain.replace(/\s+/g, ""));
+        };
 
         // Zorunlu icerik kontrolu
         if (validation.mustContain) {
             for (const item of validation.mustContain) {
-                if (!code.includes(item)) {
+                if (!matchItem(item)) {
                     isCorrect = false;
                     break;
                 }
@@ -1527,9 +1593,7 @@ const Game = {
 
         // Tek birini icerme kontrolu
         if (isCorrect && validation.mustContainOne) {
-            const hasOne = validation.mustContainOne.some((item) =>
-                code.includes(item)
-            );
+            const hasOne = validation.mustContainOne.some(matchItem);
             if (!hasOne) {
                 isCorrect = false;
             }
@@ -1537,9 +1601,7 @@ const Game = {
 
         // Tek birini kesinlikle icerme kontrolu
         if (isCorrect && validation.mustContainOneStrict) {
-            const hasOne = validation.mustContainOneStrict.some(
-                (item) => code.includes(item)
-            );
+            const hasOne = validation.mustContainOneStrict.some(matchItem);
             if (!hasOne) {
                 isCorrect = false;
             }
@@ -1547,7 +1609,15 @@ const Game = {
 
         // Icerik kontrolu
         if (isCorrect && validation.contentCheck) {
-            if (!code.includes(validation.contentCheck)) {
+            if (!matchItem(validation.contentCheck)) {
+                isCorrect = false;
+            }
+        }
+
+        // Kalmasi gerekmeyen icerik kontrolu (style-fix icin hata ayiklama)
+        if (isCorrect && Array.isArray(validation.mustNotContain)) {
+            const hasForbidden = validation.mustNotContain.some(matchItem);
+            if (hasForbidden) {
                 isCorrect = false;
             }
         }
@@ -1601,7 +1671,9 @@ const Game = {
             GameState.recordError(
                 this.currentLevel.id,
                 this.currentQuestionIndex,
-                "kod-yazma",
+                question.type === "style-fix"
+                    ? "stil-duzeltme"
+                    : "kod-yazma",
                 this.extractTagName(question)
             );
 
@@ -1813,9 +1885,22 @@ const Editor = {
 
     clear() {
         if (this.textarea) {
-            this.textarea.value = "";
+            // style-fix sorularinda sifirlama baslangic koduna doner
+            const q =
+                typeof Game !== "undefined" && Game.currentLevel
+                    ? Game.currentLevel.questions[Game.currentQuestionIndex]
+                    : null;
+            const starter =
+                typeof Game !== "undefined"
+                    ? Game.getStarterCode(q)
+                    : "";
+            this.textarea.value = starter;
             this.updateLineNumbers();
-            Preview.clear();
+            if (starter) {
+                Preview.update(starter);
+            } else {
+                Preview.clear();
+            }
         }
     },
 
@@ -1927,6 +2012,12 @@ const Preview = {
 
         // 6. base etiketini kaldir
         clean = clean.replace(/<base\b[^>]*>/gi, "");
+
+        // 7. Dis CSS dosyasi yuklemeyi engelle
+        clean = clean.replace(
+            /@import[^;]*;|@import[^\n<]*/gi,
+            ""
+        );
 
         return clean;
     },
@@ -2992,6 +3083,7 @@ const TeacherDashboard = {
             ["code-fill", "Kod Doldurma"],
             ["code-write", "Kod Yazma"],
             ["code-fix", "Kod Duzeltme"],
+            ["style-fix", "Stil Duzeltme"],
             ["predict", "Tahmin Et"],
         ];
         types.forEach(([val, label]) => {
@@ -3093,6 +3185,21 @@ const TeacherDashboard = {
             };
         }
 
+        if (type === "style-fix") {
+            return {
+                ...base,
+                starter: Array.isArray(q.starter) && q.starter.length > 0
+                    ? q.starter
+                    : [""],
+                requirements: Array.isArray(q.requirements)
+                    ? q.requirements
+                    : [],
+                validation: q.validation && typeof q.validation === "object"
+                    ? q.validation
+                    : { mustContain: [] },
+            };
+        }
+
         return base;
     },
 
@@ -3188,6 +3295,33 @@ const TeacherDashboard = {
             });
             html += '</div>';
             html += '<button type="button" class="btn btn--ghost btn--small q-add-error-btn" data-action="add-error">+ Hata Ekle</button>';
+            html += '</div>';
+        }
+
+        if (q.type === "style-fix") {
+            const v = q.validation || {};
+
+            html += '<div class="q-form-group">';
+            html += '<label for="q-startercode">Baslangic Kodu (satir satir)</label>';
+            html += '<textarea id="q-startercode" rows="8" placeholder="<style>\n  h1 { colour: red; }\n</style>">' + UI.escapeHtml((Array.isArray(q.starter) ? q.starter : []).join("\n")) + '</textarea>';
+            html += '<p class="hint-text">Ogrenciye verilen hatali sayfa kodu</p>';
+            html += '</div>';
+
+            html += '<div class="q-form-group">';
+            html += '<label for="q-requirements">Gereksinimler (satir satir, ogrenciye gosterilir)</label>';
+            html += '<textarea id="q-requirements" rows="3" placeholder="Baslik kirmizi olmali">' + UI.escapeHtml((Array.isArray(q.requirements) ? q.requirements : []).join("\n")) + '</textarea>';
+            html += '</div>';
+
+            html += '<div class="q-form-group">';
+            html += '<label for="q-sf-mustcontain">Olmasi Gerekenler (satir satir)</label>';
+            html += '<textarea id="q-sf-mustcontain" rows="3" placeholder="color: red">' + UI.escapeHtml((Array.isArray(v.mustContain) ? v.mustContain : []).join("\n")) + '</textarea>';
+            html += '<p class="hint-text">Duzeltilmis kodda bunlarin tamami bulunmali</p>';
+            html += '</div>';
+
+            html += '<div class="q-form-group">';
+            html += '<label for="q-sf-mustnotcontain">Olmasi Gerekmeyenler (satir satir, ops.)</label>';
+            html += '<textarea id="q-sf-mustnotcontain" rows="2" placeholder="colour:">' + UI.escapeHtml((Array.isArray(v.mustNotContain) ? v.mustNotContain : []).join("\n")) + '</textarea>';
+            html += '<p class="hint-text">Hatali koddan kaldirilmasi gerekenler</p>';
             html += '</div>';
         }
 
@@ -3354,6 +3488,34 @@ const TeacherDashboard = {
 
             q.code = codeLines;
             q.errors = errors;
+        }
+
+        if (type === "style-fix") {
+            const starterEl = document.getElementById("q-startercode");
+            const reqEl = document.getElementById("q-requirements");
+            const mustEl = document.getElementById("q-sf-mustcontain");
+            const notMustEl = document.getElementById("q-sf-mustnotcontain");
+
+            const starter = starterEl
+                ? starterEl.value.split("\n").filter((l, i, arr) => !(i === arr.length - 1 && l === ""))
+                : [];
+            const requirements = reqEl ? reqEl.value.split("\n").map((s) => s.trim()).filter(Boolean) : [];
+            const mustContain = mustEl ? mustEl.value.split("\n").map((s) => s.trim()).filter(Boolean) : [];
+            const mustNotContain = notMustEl ? notMustEl.value.split("\n").map((s) => s.trim()).filter(Boolean) : [];
+
+            if (starter.length === 0) {
+                UI.showToast("Baslangic kodu gerekli!", "warning");
+                return;
+            }
+            if (mustContain.length === 0) {
+                UI.showToast("En az bir 'olmasi gereken' icerik gerekli!", "warning");
+                return;
+            }
+
+            q.starter = starter;
+            q.requirements = requirements;
+            q.validation = { mustContain };
+            if (mustNotContain.length > 0) q.validation.mustNotContain = mustNotContain;
         }
 
         try {

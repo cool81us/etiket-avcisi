@@ -511,6 +511,34 @@ body {
     margin-bottom: var(--space-xl);
 }
 
+/* Bolum Basligi (HTML / CSS) */
+.level-section-header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    padding-top: var(--space-sm);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: var(--space-sm);
+}
+
+.level-section-header:first-child {
+    padding-top: 0;
+}
+
+.level-section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    letter-spacing: 0.5px;
+}
+
+.level-section-description {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
 .level-card {
     background: var(--color-bg-card);
     border: 2px solid var(--color-border);

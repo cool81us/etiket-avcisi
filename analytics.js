@@ -395,6 +395,7 @@ var ReportRenderer = {
             "yanlis-doldurma": "Yanlis bosluk doldurma",
             "hata-bulma": "Hata tespiti",
             "kod-yazma": "Kod yazma hatasi",
+            "stil-duzeltme": "Stil duzeltme hatasi",
             "yanlis-tahmin": "Yanlis tahmin",
             "yanlis-secim": "Yanlis secim",
             "diger": "Diger"

@@ -5,7 +5,7 @@ const { authenticate, authorize } = require('../middleware/auth');
 const router = express.Router();
 
 // Soru tipleri ve zorunlu alanlar
-const QUESTION_TYPES = ['multiple-choice', 'code-fill', 'code-write', 'code-fix', 'predict'];
+const QUESTION_TYPES = ['multiple-choice', 'code-fill', 'code-write', 'code-fix', 'style-fix', 'predict'];
 
 function validateQuestion(q) {
     if (!q || typeof q !== 'object') return 'Soru verisi gerekli';
@@ -31,6 +31,15 @@ function validateQuestion(q) {
 
     if (q.type === 'code-write') {
         if (!q.validation || typeof q.validation !== 'object') return 'Validation nesnesi gerekli';
+        if (!Array.isArray(q.requirements)) q.requirements = [];
+    }
+
+    if (q.type === 'style-fix') {
+        if (!Array.isArray(q.starter) || q.starter.length === 0) return 'Baslangic kodu gerekli';
+        if (!q.validation || typeof q.validation !== 'object') return 'Validation nesnesi gerekli';
+        if (!Array.isArray(q.validation.mustContain) || q.validation.mustContain.length === 0) {
+            return 'En az bir zorunlu icerik gerekli';
+        }
         if (!Array.isArray(q.requirements)) q.requirements = [];
     }
 

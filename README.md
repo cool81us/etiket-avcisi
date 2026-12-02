@@ -64,7 +64,7 @@ etiket-avcisi/
 ├── script.js       # Oyun mantigi, GameState, QuestionOverrides, TeacherDashboard, App
 ├── api.js          # Backend API servis katmani (soru override metodlari dahil)
 ├── analytics.js    # Analitik motoru, Rozet Sistemi (15 rozet), Rapor Olusturucu
-├── levels.js       # 10 seviye, 100 soru (orijinal - override'lar uzerine biner)
+├── levels.js       # 18 seviye, 180 soru (10 HTML + 8 CSS - orijinal - override'lar uzerine biner)
 └── backend/
     ├── server.js            # Express sunucu
     ├── config.js            # Yapilandirma (env degiskenleri)
@@ -84,7 +84,7 @@ etiket-avcisi/
 |-------|--------|
 | `script.js` | GameState (veri yönetimi), Scoring (puan + XP), HintSystem, Game (anasayfa mantığı), LevelSelect, Editor, Preview, ReportExporter, App (başlatma + event listener'lar) |
 | `analytics.js` | Analytics (rapor hesaplama), BadgeSystem (15 rozet tanımı + kontrol), ReportRenderer (HTML rapor oluşturma) |
-| `levels.js` | Seviye tanımları, soru tipleri (multiple-choice, code-fill, code-write, code-fix, predict) |
+| `levels.js` | Seviye tanımları, soru tipleri (multiple-choice, code-fill, code-write, code-fix, style-fix, predict) |
 | `index.html` | Tüm ekranlar: menu, name-input, level-select, game, code-editor, game-over, all-complete, feedback-overlay, hint-overlay, summary-overlay, report |
 | `style.css` | Tüm stiller, responsive tasarım |
 
@@ -144,7 +144,33 @@ Ogretmen kaydi icin davet kodu zorunludur. Ogrenciler kodu bilmeden ogretmen hes
 - Ogrenci giris yapinca override'lar `LEVELS` uzerine uygulanir
 - Offline / giris yoksa orijinal sorular kullanilir
 - "Bu Seviyeyi Orijinaline Don" ile degisiklikler geri alinir
-- Desteklenen tipler: multiple-choice, code-fill, code-write, code-fix, predict
+- Desteklenen tipler: multiple-choice, code-fill, code-write, code-fix, style-fix, predict
+
+## CSS Bolumu
+
+Seviye 11-18 arasindaki seviyeler CSS'i ogretir. `section: "CSS"` alani sayesinde seviye secim ekraninda HTML ve CSS bolumleri ayri basliklarla gosterilir.
+
+| Seviye | Konu |
+|--------|------|
+| 11 | CSS'e giris: secici, ozellik, deger, `<style>`, `<link>` |
+| 12 | Renkler: `color`, `background-color`, hex, `rgb()`, `opacity` |
+| 13 | Tipografi: `font-*`, `text-align`, `text-decoration` |
+| 14 | Kutu modeli: `width`, `height`, `padding`, `margin`, `border`, `box-sizing` |
+| 15 | Seciciler: `.class`, `#id`, grup secici, `:hover`, oncelik |
+| 16 | Gorunum ve konum: `display`, `position`, `z-index` |
+| 17 | Flexbox: `display:flex`, `justify-content`, `align-items`, `gap` |
+| 18 | Uyum ve hareket: `@media`, `transition`, `transform`, `@keyframes` |
+
+### style-fix Soru Tipi
+
+Ogrenciye `starter` alaniyla bozuk bir sayfa verilir; canlı onizlemede hatayi gorur ve `validation` ile duzeltir.
+
+- `starter`: Ogrenciye verilen baslangic kodu (satir dizisi)
+- `validation.mustContain`: Duzeltilmis kodda bulunmasi gerekenler
+- `validation.mustNotContain`: Kaldirilmasi gereken hatali ifadeler
+- `requirements`: Ogrenciye gosterilen gorev listesi
+
+Not: `mustContain` icinde `<` karakteri olan degerler (HTML etiketleri) birebir, diger degerler (CSS kurallari) bosluga duyarsiz karsilastirilir. Boylece `color: red` / `color:red` yazim farklari ogrenciyi haksiz yere yanlis isaretmez.
 
 ## Kontrol Listesi (Test)
 
@@ -176,6 +202,25 @@ Her geliştirme sonrası kontrol edilecekler:
 - [ ] Coktan secmeli/secenekli sorularda siklar karisik sirada geliyor
 - [ ] Karisik sik sirasina ragmen dogru cevap kontrolu calisiyor
 - [ ] Ayni soruyu tekrar acinca sik sirasi degisiyor
+
+### CSS Bolumu Testleri
+
+- [ ] Seviye secim ekraninda "HTML Bolumu" ve "CSS Bolumu" basliklari gorunuyor
+- [ ] CSS basligi seviye 11 kartinin ustunde, HTML basligi seviye 1 kartinda
+- [ ] Seviye 11, seviye 10 tamamlaninca aciliyor (kilit sirasi bozulmuyor)
+- [ ] Yeni seviyelerde sorular dogru render ediliyor (18 seviye, 180 soru)
+- [ ] code-fill CSS sablonlari metin olarak gorunuyor (gercek etiket olusturmuyor)
+- [ ] predict sorularinda CSS kodu duzgun kaciriliyor
+- [ ] style-fix sorusu editorde baslangic koduyla aciliyor
+- [ ] style-fix sorusunda onizleme bozuk hali gosteriyor
+- [ ] style-fix "Sifirla" butonu kodu boslamak yerine baslangic koduna donduruyor
+- [ ] style-fix'de mustNotContain ifadesi kodda hala varsa soru yanlis sayiliyor
+- [ ] style-fix'de mustContain bosluk farki (color: red / color:red) ile de kabul ediliyor
+- [ ] style-fix dogru cevaplaninca "stil-duzeltme" hata tipi raporda gorunuyor
+- [ ] code-fix "0 hata" sorusunda (Seviye 10 Soru 3) "0 hata" secenegi sunuluyor
+- [ ] Onizlemede @import ile dis CSS yuklenmiyor
+- [ ] Ogretmen soru editorunde "Stil Duzeltme" tipi secilebiliyor
+- [ ] style-fix sorusu kaydedilip ogrenci tarafinda gorulebiliyor
 
 ### Soru Ozellestirme Testleri
 

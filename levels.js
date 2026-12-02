@@ -282,10 +282,10 @@ const LEVELS = [
         type: "code-fill",
         question: "Eksik başlık etiketlerini tamamlayın:",
         template: [
-          "<h1>Ana Baslik</h1>",
-          "____<h2>Alt Baslik</h2>",
-          "____<h3>Detay</h3>",
-          "____<h4>Kucuk Detay</h4>"
+          "&lt;h1&gt;Ana Baslik&lt;/h1&gt;",
+          "____&lt;h2&gt;Alt Baslik&lt;/h2&gt;",
+          "____&lt;h3&gt;Detay&lt;/h3&gt;",
+          "____&lt;h4&gt;Kucuk Detay&lt;/h4&gt;"
         ],
         blanks: ["", "", ""],
         hint: "h2 ve h3 etiketlerinde '>' işareti eksik.",
@@ -511,7 +511,7 @@ const LEVELS = [
         type: "code-fill",
         question: "Eksik etiketleri tamamlayın:",
         template: [
-          "<h1>Baslik</h1>",
+          "&lt;h1&gt;Baslik&lt;/h1&gt;",
           "____Birinci paragraf burada yaziyor.____",
           "____",
           "____Ikinci paragraf burada yaziyor.____"
@@ -2208,5 +2208,1845 @@ const LEVELS = [
         "HTML'in temel yapisi, semantic yapisi ve erisilebilirlik ilkelerini kavramis olmayi"
       ]
     }
-  }
+  },
+
+  // ==========================================
+  // CSS BOLUMU - SEVİYE 11: "CSS Kapısı"
+  // CSS'e giris: secici, ozellik, deger
+  // ==========================================
+  {
+    id: 11,
+    name: "CSS Kapisi",
+    description: "CSS'in temel yapisi ve yazim bicimi",
+    icon: "🎨",
+    section: "CSS",
+    tags: ["<style>", "secici", "ozellik", "deger", "<link>"],
+    questions: [
+      {
+        id: 1,
+        type: "multiple-choice",
+        question: "CSS'in temel gorevi nedir?",
+        code: null,
+        options: [
+          "HTML etiketlerini olusturur",
+          "Sayfanin gorunumunu ve duzenini belirler",
+          "Veritabanina veri yazar",
+          "Sayfayi baska dile cevirir"
+        ],
+        correct: 1,
+        hint: "HTML icerigi kurar, digeri onu nasil gorunecegini soyler.",
+        explanation:
+          "HTML icerik ve yapiyi, CSS ise gorunumu ve duzeni belirler."
+      },
+      {
+        id: 2,
+        type: "multiple-choice",
+        question: "CSS kurallari <style> etiketine en dogru nereye yazilir?",
+        code: null,
+        options: [
+          "<body> etiketinin icine",
+          "<head> bolumune",
+          "HTML disina, ayri bir metin dosyasina",
+          "Yorum satirlarinin arasina"
+        ],
+        correct: 1,
+        hint: "Sayfa hakkinda bilgilerin bulundugu gizli bolum.",
+        explanation:
+          "<style> etiketi <head> bolumunde yazilir; boylece stiller sayfa yuklenirken hemen uygulanir."
+      },
+      {
+        id: 3,
+        type: "multiple-choice",
+        question: "Asagidaki CSS kuralinda 'secici' olan kisim hangisidir?",
+        code: ["h1 {", "  color: red;", "}"],
+        options: ["h1", "color", "red", "{ }"],
+        correct: 0,
+        hint: "CSS kurali uc parcadan olusur: secici, ozellik ve deger.",
+        explanation:
+          "h1 secicidir; color ozelligin adi, red ise degeridir."
+      },
+      {
+        id: 4,
+        type: "multiple-choice",
+        question:
+          "Sayfayi harici bir CSS dosyasina baglamak icin hangi etiket kullanilir?",
+        code: null,
+        options: ["<css>", "<link>", "<style-file>", "<import>"],
+        correct: 1,
+        hint: "Bu etiket <head> icinde yazilir ve 'rel' niteligi ister.",
+        explanation:
+          "<link rel=\"stylesheet\" href=\"stiller.css\"> ile harici CSS dosyasi baglanir."
+      },
+      {
+        id: 5,
+        type: "code-fill",
+        question: "CSS kuralindaki eksik ozelligi tamamlayin:",
+        template: [
+          "&lt;style&gt;",
+          "  h1 {",
+          "    ____: red;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["color"],
+        hint: "Yazi (metin) rengini belirleyen CSS ozelligi.",
+        explanation:
+          "color ozelligi metin rengini belirler; deger olarak renk adi veya kodu yazilir."
+      },
+      {
+        id: 6,
+        type: "code-fill",
+        question: "CSS kodlarinin yazildigi etiketi tamamlayin:",
+        template: [
+          "&lt;!DOCTYPE html&gt;",
+          "&lt;html&gt;",
+          "&lt;head&gt;",
+          "  &lt;title&gt;Renkli&lt;/title&gt;",
+          "  &lt;____&gt;",
+          "    h1 { color: blue; }",
+          "  &lt;/style&gt;",
+          "&lt;/head&gt;",
+          "&lt;body&gt;",
+          "  &lt;h1&gt;Merhaba&lt;/h1&gt;",
+          "&lt;/body&gt;",
+          "&lt;/html&gt;"
+        ],
+        blanks: ["style"],
+        hint: "CSS kurallarinin yazildigi etiketin adi.",
+        explanation:
+          "CSS kodlari <style> ... </style> arasina yazilir ve <head> bolumunde tutulur."
+      },
+      {
+        id: 7,
+        type: "predict",
+        question: "Asagidaki kod tarayicida nasil gorunur?",
+        code: [
+          "<style>",
+          "  h1 { color: red; }",
+          "  p { font-size: 24px; }",
+          "</style>",
+          "<h1>Baslik</h1>",
+          "<p>Metin</p>"
+        ],
+        options: [
+          "Baslik kirmizi, paragraf normal boyutta",
+          "Baslik normal, paragraf kirmizi",
+          "Baslik kirmizi, paragraf metni 24 piksel",
+          "Hicbir sey gorunmez, cunku <style> body'de gecersiz"
+        ],
+        correct: 2,
+        hint: "Her kural kendi secicisine uygulanir.",
+        explanation:
+          "h1 kirmizi olur; p etiketindeki metin font-size sayesinde 24 piksel olur."
+      },
+      {
+        id: 8,
+        type: "code-fix",
+        question: "Asagidaki CSS kac hatali satir iceriyor?",
+        code: [
+          "<style>",
+          "  h1 {",
+          "    colour: red",
+          "    font-size 20px",
+          "  }",
+          "</style>"
+        ],
+        errors: [
+          {
+            line: 3,
+            description: "colour yazim hatasi, dogrusu color",
+            fix: "color: red;"
+          },
+          {
+            line: 4,
+            description: "Iki nokta ve noktali virgul eksik",
+            fix: "font-size: 20px;"
+          }
+        ],
+        hint: "CSS yazim bicimini hatirla: ozellik : deger ;",
+        explanation:
+          "Renk ozelligi 'color' olarak yazilmali ve her kural noktali virgulle bitmelidir."
+      },
+      {
+        id: 9,
+        type: "style-fix",
+        question:
+          "Sayfadaki baslik ve paragrafin rengini duzeltin. Yanlis yazilan ifadeyi kaldirin:",
+        starter: [
+          "<!DOCTYPE html>",
+          "<html>",
+          "<head>",
+          "  <style>",
+          "    h1 { colour: blue; }",
+          "    p { colour: green; }",
+          "  </style>",
+          "</head>",
+          "<body>",
+          "  <h1>Bolum Adi</h1>",
+          "  <p>Aciklama metni</p>",
+          "</body>",
+          "</html>"
+        ],
+        requirements: [
+          "Renk ozelligi 'color' olarak yazilmali",
+          "h1 mavi, p yesil olmali",
+          "Yanlis yazilan 'colour' ifadesi kalmamali"
+        ],
+        validation: {
+          mustContain: ["color: blue", "color: green"],
+          mustNotContain: ["colour"]
+        },
+        hint: "CSS'te renk ozelligi 'color' yazilir (Ingilizce yazimina dikkat).",
+        explanation:
+          "colour bir yazim hatasidir; dogru CSS ozelliginin adi color'dir."
+      },
+      {
+        id: 10,
+        type: "code-write",
+        question:
+          "Basligi kirmizi, parografi 20 piksel ve sayfanin arka planini krem yapan CSS kodunu yazin:",
+        requirements: [
+          "CSS kodunu <style> etiketi icinde yazin",
+          "h1 rengi kirmizi olmali (color: red)",
+          "p font-size 20px olmali",
+          "body arka plani background-color ile ayarlanmali"
+        ],
+        validation: {
+          mustContain: [
+            "<style>",
+            "</style>",
+            "color: red",
+            "20px",
+            "background-color"
+          ]
+        },
+        hint: "Once <style> etiketini ac, sonra her eleman icin ayri kural yaz.",
+        explanation:
+          "Secici { ozellik: deger; } bicimiyle h1, p ve body elemanlarina ayri kurallar yazildi."
+      }
+    ],
+    summary: {
+      title: "Ne Öğrendin?",
+      items: [
+        "HTML ile CSS'in gorev ayrimini",
+        "Secici, ozellik ve deger bicimini (selector { property: value; })",
+        "<style> ve <link> ile CSS nasil eklendigini",
+        "CSS yazim hatalarini (yanlis ozellik adi, eksik noktali virgul) tespit etmeyi"
+      ]
+    }
+  },
+
+  // ==========================================
+  // CSS BOLUMU - SEVİYE 12: "Renk Paleti"
+  // Renkler, arka plan ve saydamlik
+  // ==========================================
+  {
+    id: 12,
+    name: "Renk Paleti",
+    description: "Renkler, arka plan ve saydamlik",
+    icon: "🌈",
+    section: "CSS",
+    tags: ["color", "background-color", "hex", "rgb()", "opacity"],
+    questions: [
+      {
+        id: 1,
+        type: "multiple-choice",
+        question: "CSS'de '#ff0000' renk kodu hangi rengi ifade eder?",
+        code: null,
+        options: ["Kirmizi", "Yesil", "Mavi", "Sari"],
+        correct: 0,
+        hint: "Hex renkte ilk iki hane kirmigi, sonraki iki yesili, son iki maviyi gosterir.",
+        explanation: "#ff0000 -> R=ff, G=00, B=00, yani kirmizi."
+      },
+      {
+        id: 2,
+        type: "multiple-choice",
+        question: "Bir elemani yari saydam yapmak icin hangi ozellik kullanilir?",
+        code: null,
+        options: ["opacity", "transparent", "alpha-value", "visibility"],
+        correct: 0,
+        hint: "0 ile 1 arasinda bir deger alir.",
+        explanation:
+          "opacity: 0.5 yazdiginda eleman yari saydam olur. visibility: hidden ise yerini korur."
+      },
+      {
+        id: 3,
+        type: "multiple-choice",
+        question: "rgb(0, 128, 0) renk kodu hangi renktir?",
+        code: null,
+        options: ["Acik mavi", "Koyu yesil", "Mor", "Turuncu"],
+        correct: 1,
+        hint: "Ilk sayi kirmigi, ikinci sayi yesili, ucuncu sayiyi belirler (0-255).",
+        explanation: "R=0, G=128, B=0 -> koyu yesil."
+      },
+      {
+        id: 4,
+        type: "multiple-choice",
+        question: "Bir elemanin tum metin rengini beyaz yapmak icin hangi kural gecerlidir?",
+        code: null,
+        options: [
+          "text-color: white;",
+          "font-color: white;",
+          "color: white;",
+          "text: white;"
+        ],
+        correct: 2,
+        hint: "Metin rengi icin tek bir kisa ozellik vardir.",
+        explanation: "color ozelligi metin rengini belirler."
+      },
+      {
+        id: 5,
+        type: "code-fill",
+        question: "Sayfanin arka planini beyaz yapmak icin hex kodunu tamamlayin:",
+        template: [
+          "&lt;style&gt;",
+          "  body {",
+          "    background-color: ____;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["#ffffff"],
+        hint: "Hex renkler # ile baslar ve 6 hanelidir. Beyazin tum kanallari 255'tir (ff).",
+        explanation: "#ffffff beyaz, #000000 siyahtir."
+      },
+      {
+        id: 6,
+        type: "code-fill",
+        question: "Sari renk icin yesil kanalini tamamlayin: rgb(255, ____, 0)",
+        template: [
+          "&lt;style&gt;",
+          "  h1 {",
+          "    color: rgb(255, ____, 0);",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["255"],
+        hint: "Kirmizi ve yesil tam acikken, mavi kapaliyken sari olusur.",
+        explanation: "rgb(255, 255, 0) rengi sari olusturur."
+      },
+      {
+        id: 7,
+        type: "predict",
+        question: "Asagidaki kod nasil gorunur?",
+        code: [
+          "<style>",
+          "  h1 { color: #00ff00; }",
+          "  p { background-color: rgba(0, 0, 0, 0.3); }",
+          "</style>",
+          "<h1>Baslik</h1>",
+          "<p>Aciklama</p>"
+        ],
+        options: [
+          "Baslik yesil, paragraf arka plani tamamen siyah",
+          "Baslik mavi, paragraf arka plani seffaf",
+          "Baslik yesil, paragraf arka plani yari saydam siyah",
+          "Ikisi de renksiz gorunur"
+        ],
+        correct: 2,
+        hint: "rgba'nin son degeri saydamliktir (0 tam seffaf, 1 tam opak).",
+        explanation:
+          "#00ff00 yesildir; rgba(0, 0, 0, 0.3) %30 opakliginda, yani acik gri bir arka plan verir."
+      },
+      {
+        id: 8,
+        type: "code-fix",
+        question: "Asagidaki CSS kac hatali satir iceriyor?",
+        code: [
+          "<style>",
+          "  h1 {",
+          "    color: #GGG;",
+          "    background-colour: yellow;",
+          "  }",
+          "</style>"
+        ],
+        errors: [
+          {
+            line: 3,
+            description: "#GGG gecerli bir hex degil",
+            fix: "Gecerli hex kodu kullan (ornegin #999999)"
+          },
+          {
+            line: 4,
+            description: "background-colour diye bir ozellik yok",
+            fix: "background-color: yellow;"
+          }
+        ],
+        hint: "Hex haneleri yalnizca 0-9 ve a-f arasinda olabilir.",
+        explanation:
+          "Hex renk 0-9 ve a-f karakterlerinden olusur; ayrica ozellik adi background-color'dir."
+      },
+      {
+        id: 9,
+        type: "style-fix",
+        question:
+          "Arka plan ve metin rengi kurallarindaki yazim hatalarini duzeltin:",
+        starter: [
+          "<!DOCTYPE html>",
+          "<html>",
+          "<head>",
+          "  <style>",
+          "    body {",
+          "      backgound-color: #f0f0f0;",
+          "    }",
+          "    h1 {",
+          "      text-colour: navy;",
+          "    }",
+          "  </style>",
+          "</head>",
+          "<body>",
+          "  <h1>Hosgeldiniz</h1>",
+          "</body>",
+          "</html>"
+        ],
+        requirements: [
+          "Arka plani background-color ile verin",
+          "Metin rengini color ile verin",
+          "Yazim hatalarini tamamen kaldirin"
+        ],
+        validation: {
+          mustContain: ["background-color", "color: navy"],
+          mustNotContain: ["backgound", "text-colour", "text-color"]
+        },
+        hint: "Iki ozelligin de adini harf harf kontrol et.",
+        explanation:
+          "background-color arka plani, color metni belirler; ikisi de dogru yazilmalidir."
+      },
+      {
+        id: 10,
+        type: "code-write",
+        question:
+          "Beyaz zeminli, siyah metinli ve basligi #ff6600 olan bir sayfa CSS'i yazin:",
+        requirements: [
+          "CSS kodunu <style> icinde yazin",
+          "body arka plani #ffffff olmali",
+          "body metin rengi #000000 olmali",
+          "h1 rengi #ff6600 olmali"
+        ],
+        validation: {
+          mustContain: ["<style>", "</style>", "#ffffff", "#000000", "#ff6600"]
+        },
+        hint: "Her eleman icin ayri kural yaz: body iki ozellik, h1 bir ozellik.",
+        explanation:
+          "Beyaz #ffffff, siyah #000000, turuncu-kirmizi #ff6600 hex renk kodlariyla verildi."
+      }
+    ],
+    summary: {
+      title: "Ne Öğrendin?",
+      items: [
+        "Renk adlari, hex ve rgb() ile renk tanimlayabilmeyi",
+        "background-color ile arka plan, color ile metin rengi ayarlayabilmeyi",
+        "opacity ve rgba() ile saydamlik verebilmeyi",
+        "Gecersiz hex kodlarini ve yanlis ozellik adlarini tespit edebilmeyi"
+      ]
+    }
+  },
+
+  // ==========================================
+  // CSS BOLUMU - SEVİYE 13: "Yazi Dunyasi"
+  // Tipografi ozellikleri
+  // ==========================================
+  {
+    id: 13,
+    name: "Yazi Dunyasi",
+    description: "Yazi tipi, boyut ve hizalama",
+    icon: "🔤",
+    section: "CSS",
+    tags: [
+      "font-family",
+      "font-size",
+      "font-weight",
+      "text-align",
+      "text-decoration"
+    ],
+    questions: [
+      {
+        id: 1,
+        type: "multiple-choice",
+        question: "CSS'de yazi boyutunu belirleyen ozellik hangisidir?",
+        code: null,
+        options: ["font-size", "text-size", "font-height", "size-style"],
+        correct: 0,
+        hint: "Yazi ile ilgili ozelliklerin adi 'font' ile baslar.",
+        explanation: "font-size 14px, 1.2rem gibi degerler alir."
+      },
+      {
+        id: 2,
+        type: "multiple-choice",
+        question: "Yaziyi kalin gostermek icin hangi kural yazilir?",
+        code: null,
+        options: [
+          "font-style: bold",
+          "font-weight: 700",
+          "font-bold: true",
+          "text-thick: bold"
+        ],
+        correct: 1,
+        hint: "Kalnlik 100 ile 900 arasindaki sayilarla belirlenir.",
+        explanation: "font-weight: 700 (veya bold) yaziyi kalin yapar."
+      },
+      {
+        id: 3,
+        type: "multiple-choice",
+        question: "Metni sayfanin ortasina hizalamak icin hangi kural gecerlidir?",
+        code: null,
+        options: [
+          "align: center;",
+          "text-align: center;",
+          "justify: middle;",
+          "position: center;"
+        ],
+        correct: 1,
+        hint: "Metin hizalama ile ilgili tek bir ozellik vardir.",
+        explanation: "text-align: center metni yatay olarak ortalar."
+      },
+      {
+        id: 4,
+        type: "multiple-choice",
+        question:
+          "Asagidaki hangi kural alti cizili metin olusturur?",
+        code: null,
+        options: [
+          "text-decoration: underline;",
+          "text-style: underline;",
+          "font-decoration: line;",
+          "underline: true;"
+        ],
+        correct: 0,
+        hint: "Bu ozellik 'dekorasyon' anlamina gelir.",
+        explanation: "text-decoration: underline metnin altini cizer."
+      },
+      {
+        id: 5,
+        type: "code-fill",
+        question: "Yazi tipini Arial yapin:",
+        template: [
+          "&lt;style&gt;",
+          "  p {",
+          "    font-family: ____;",
+          "    font-size: 18px;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["Arial"],
+        hint: "Yazi ailesi dogrudan adiyla yazilabilir.",
+        explanation: "font-family: Arial ile yazi tipi belirlenir."
+      },
+      {
+        id: 6,
+        type: "code-fill",
+        question: "Basligi kalin yapin:",
+        template: [
+          "&lt;style&gt;",
+          "  h1 {",
+          "    font-weight: ____;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["700"],
+        hint: "Kalinlik 100-900 arasindaki bir sayidir.",
+        explanation: "font-weight: 700 kalin, 400 normal yazi demektir."
+      },
+      {
+        id: 7,
+        type: "predict",
+        question: "Asagidaki kod nasil gorunur?",
+        code: [
+          "<style>",
+          "  h1 { text-align: center; }",
+          "  p { font-weight: 700; text-decoration: underline; }",
+          "</style>",
+          "<h1>Basligim</h1>",
+          "<p>Aciklama</p>"
+        ],
+        options: [
+          "Baslik solda, paragraf normal yazi",
+          "Baslik ortada, paragraf kalin ve alti cizili",
+          "Her ikisi de ortada ve alti cizili",
+          "Her ikisi de kalin yazi"
+        ],
+        correct: 1,
+        hint: "Her ozellik yalnizca kendi secicisine uygulanir.",
+        explanation:
+          "text-align: center basligi ortalar; paragraf font-weight ve text-decoration sayesinde kalin ve alti cizilidir."
+      },
+      {
+        id: 8,
+        type: "code-fix",
+        question: "Asagidaki CSS kac hatali satir iceriyor?",
+        code: [
+          "<style>",
+          "  h1 {",
+          "    font-size: 24pt",
+          "    text-algin: center;",
+          "  }",
+          "</style>"
+        ],
+        errors: [
+          {
+            line: 3,
+            description: "Satir sonunda noktali virgul yok",
+            fix: "font-size: 24pt;"
+          },
+          {
+            line: 4,
+            description: "text-algin yazim hatasi",
+            fix: "text-align: center;"
+          }
+        ],
+        hint: "CSS kurallari noktali virgulle biter; ozellik adlarini dikkatli oku.",
+        explanation:
+          "Noktali virgul eksikligi ve text-align yazim hatasi olmak uzere 2 hata var."
+      },
+      {
+        id: 9,
+        type: "style-fix",
+        question: "Tipografi kurallarindaki yazim hatalarini duzeltin:",
+        starter: [
+          "<!DOCTYPE html>",
+          "<html>",
+          "<head>",
+          "  <style>",
+          "    h1 {",
+          "      font-size: 32px",
+          "      text-algin: center;",
+          "    }",
+          "    p {",
+          "      font-wieght: bold;",
+          "    }",
+          "  </style>",
+          "</head>",
+          "<body>",
+          "  <h1>Baslik</h1>",
+          "  <p>Metin</p>",
+          "</body>",
+          "</html>"
+        ],
+        requirements: [
+          "Baslik ortalanmali (text-align: center)",
+          "Paragraf kalin yapilmali (font-weight: bold)",
+          "font-size kurali noktali virgulle bitmeli"
+        ],
+        validation: {
+          mustContain: ["text-align: center", "font-weight: bold", "32px;"],
+          mustNotContain: ["text-algin", "font-wieght"]
+        },
+        hint: "Once yazim hatalarini, sonra eksik noktali virgulleri bul.",
+        explanation:
+          "text-align ve font-weight dogru yazilmali; ayrica font-size kurali ';' ile bitirilmelidir."
+      },
+      {
+        id: 10,
+        type: "code-write",
+        question:
+          "Sayfanin basligini 28 piksel, ortali ve alti cizili yapan CSS kodunu yazin:",
+        requirements: [
+          "CSS kodunu <style> icinde yazin",
+          "h1 font-size 28px olmali",
+          "h1 text-align center olmali",
+          "h1 alti cizili olmali (underline)"
+        ],
+        validation: {
+          mustContain: [
+            "<style>",
+            "</style>",
+            "28px",
+            "text-align: center",
+            "underline"
+          ]
+        },
+        hint: "Ayni secici icinde uc ozelligi virgulsuz, sirayla yaz.",
+        explanation:
+          "font-size, text-align ve text-decoration ozellikleri tek bir h1 kuralinda birlikte kullanildi."
+      }
+    ],
+    summary: {
+      title: "Ne Öğrendin?",
+      items: [
+        "font-family, font-size ve font-weight ile yazi bicimi vermeyi",
+        "text-align ile metni hizalamayi",
+        "text-decoration ile alti cizili, ustü cizili metin olusturmayi",
+        "Tipografi kurallarindaki yazim hatalarini ve eksik noktali virgulleri bulmayi"
+      ]
+    }
+  },
+
+  // ==========================================
+  // CSS BOLUMU - SEVİYE 14: "Kutu Modeli"
+  // Olcu, bosluk, cerceve
+  // ==========================================
+  {
+    id: 14,
+    name: "Kutu Modeli",
+    description: "Olcu, bosluk ve cerceve",
+    icon: "📦",
+    section: "CSS",
+    tags: ["width", "height", "padding", "margin", "border", "box-sizing"],
+    questions: [
+      {
+        id: 1,
+        type: "multiple-choice",
+        question:
+          "CSS kutu modeline gore bir elemanin ici disari dogru sirasi nedir?",
+        code: null,
+        options: [
+          "content -> padding -> border -> margin",
+          "padding -> content -> margin -> border",
+          "margin -> border -> padding -> content",
+          "content -> border -> padding -> margin"
+        ],
+        correct: 0,
+        hint: "En icte metin, en diste dis bosluk bulunur.",
+        explanation:
+          "content (icerik), padding (ic bosluk), border (cerceve), margin (dis bosluk)."
+      },
+      {
+        id: 2,
+        type: "multiple-choice",
+        question: "Icerik ile cerceve arasindaki boslugu hangi ozellik verir?",
+        code: null,
+        options: ["margin", "padding", "spacing", "gap"],
+        correct: 1,
+        hint: "Bu bosluk elemanin icinde kalir.",
+        explanation: "padding icerik ile cerceve arasindaki boslugu belirler."
+      },
+      {
+        id: 3,
+        type: "multiple-choice",
+        question:
+          "Bir eleman ile diger elemanlar arasindaki mesafeyi belirleyen ozellik hangisidir?",
+        code: null,
+        options: ["margin", "padding", "border-spacing", "indent"],
+        correct: 0,
+        hint: "Elemanin disindaki bosluk.",
+        explanation:
+          "margin elemanin disindaki bosluktur; komsu elemanlardan ayirir."
+      },
+      {
+        id: 4,
+        type: "multiple-choice",
+        question: "box-sizing: border-box ne ise yarar?",
+        code: null,
+        options: [
+          "Padding ve border'i genislige dahil eder",
+          "Genisligi tamamen yok sayar",
+          "Yalnizca renkli kutularda calisir",
+          "Elemani ekranin disina tasir"
+        ],
+        correct: 0,
+        hint: "Genislik hesabini kolaylastiran ozellik.",
+        explanation:
+          "border-box ile width: 200px yazdiginda padding ve border da 200px icine sigar."
+      },
+      {
+        id: 5,
+        type: "code-fill",
+        question: "Kutunun yuksekligini 100 piksel yapin:",
+        template: [
+          "&lt;style&gt;",
+          "  div {",
+          "    width: 300px;",
+          "    height: ____px;",
+          "    padding: 10px;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["100"],
+        hint: "Yukseklik ozelligi 'height' ile yazilir.",
+        explanation: "width ve height bir kutunun olculerini belirler."
+      },
+      {
+        id: 6,
+        type: "code-fill",
+        question:
+          "Cerceveyi siyah, kutunun dis boslugunu 20 piksel yapin:",
+        template: [
+          "&lt;style&gt;",
+          "  div {",
+          "    border: 2px solid ____;",
+          "    margin: ____px;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["black", "20"],
+        hint: "border kalinlik-stil-renk bicimindedir; margin elemanin disindadir.",
+        explanation:
+          "border: 2px solid black cerceveyi, margin: 20px komsulardan olan mesafeyi belirler."
+      },
+      {
+        id: 7,
+        type: "predict",
+        question: "Asagidaki kutunun toplam genisligi kac piksel olur?",
+        code: [
+          "<style>",
+          "  .kutu {",
+          "    width: 200px;",
+          "    padding: 20px;",
+          "    border: 5px solid black;",
+          "    box-sizing: content-box;",
+          "  }",
+          "</style>",
+          "<div class=\"kutu\">Metin</div>"
+        ],
+        options: [
+          "Tam 200 piksel",
+          "250 piksel",
+          "240 piksel",
+          "210 piksel"
+        ],
+        correct: 1,
+        hint: "content-box'ta padding ve border genislige eklenir; ust ve alt da sayilir.",
+        explanation:
+          "200 + (20 x 2) + (5 x 2) = 250 piksel. border-box olsaydi 200 kalirdi."
+      },
+      {
+        id: 8,
+        type: "code-fix",
+        question: "Asagidaki CSS kac hatali satir iceriyor?",
+        code: [
+          "<style>",
+          "  div {",
+          "    whith: 100px;",
+          "    margin: 10px",
+          "    padding: 5px;",
+          "  }",
+          "</style>"
+        ],
+        errors: [
+          {
+            line: 3,
+            description: "width yazim hatasi",
+            fix: "width: 100px;"
+          },
+          {
+            line: 4,
+            description: "Noktali virgul eksik",
+            fix: "margin: 10px;"
+          }
+        ],
+        hint: "Kutu modeli ozelliklerinin yazimina dikkat et.",
+        explanation:
+          "width yazim hatasi ile margin satirindaki eksik noktali virgul olmak uzere 2 hata var."
+      },
+      {
+        id: 9,
+        type: "style-fix",
+        question: "Kutunun olcu ve bosluk hatalarini duzeltin:",
+        starter: [
+          "<!DOCTYPE html>",
+          "<html>",
+          "<head>",
+          "  <style>",
+          "    .kart {",
+          "      whith: 250px;",
+          "      hight: 150px;",
+          "      pedding: 16px;",
+          "      border: 1px solid #cccccc;",
+          "      box-sizing: border-box;",
+          "    }",
+          "  </style>",
+          "</head>",
+          "<body>",
+          "  <div class=\"kart\">Icerik</div>",
+          "</body>",
+          "</html>"
+        ],
+        requirements: [
+          "width, height ve padding ozellikleri dogru yazilmali",
+          "box-sizing: border-box korunmali"
+        ],
+        validation: {
+          mustContain: [
+            "width: 250px",
+            "height: 150px",
+            "padding: 16px",
+            "box-sizing: border-box"
+          ],
+          mustNotContain: ["whith", "hight", "pedding"]
+        },
+        hint: "Her ozellik adini harf harf dogrula.",
+        explanation:
+          "Kutu modelinin uc temel ozelligi: width, height ve padding; hepsi dogru yazilmalidir."
+      },
+      {
+        id: 10,
+        type: "code-write",
+        question:
+          "200x100 piksel olcusunde, 10px ic bosluk, 15px dis bosluk ve 3px cerceveli bir kutu yazin:",
+        requirements: [
+          "CSS kodunu <style> icinde yazin",
+          "width: 200px ve height: 100px",
+          "padding: 10px ve margin: 15px",
+          "border: 3px ile cerceve verin",
+          "box-sizing: border-box kullanin"
+        ],
+        validation: {
+          mustContain: [
+            "<style>",
+            "</style>",
+            "width: 200px",
+            "height: 100px",
+            "padding: 10px",
+            "margin: 15px",
+            "box-sizing: border-box"
+          ]
+        },
+        hint: "Tek bir secici icinde alti ozelligi sirayla yaz.",
+        explanation:
+          "Kutu modeli: olcu, ic bosluk, dis bosluk, cerceve ve box-sizing birlikte ayarlandi."
+      }
+    ],
+    summary: {
+      title: "Ne Öğrendin?",
+      items: [
+        "Kutu modelinin katmanlarini: content, padding, border, margin",
+        "width ve height ile olcu vermeyi",
+        "padding ile ic bosluk, margin ile dis bosluk ayirmayi",
+        "box-sizing: border-box ile olcu hesabini kolaylastirmayi"
+      ]
+    }
+  },
+
+  // ==========================================
+  // CSS BOLUMU - SEVİYE 15: "Seciciler ve Durumlar"
+  // class, id, grup secicileri, :hover
+  // ==========================================
+  {
+    id: 15,
+    name: "Seciciler ve Durumlar",
+    description: "class, id ve durum secicileri",
+    icon: "🎯",
+    section: "CSS",
+    tags: [".class", "#id", "grup secici", ":hover", "oncelik"],
+    questions: [
+      {
+        id: 1,
+        type: "multiple-choice",
+        question: "Sinif (class) secicisi CSS'de nasil yazilir?",
+        code: null,
+        options: [".kart", "#kart", "*kart", "::kart"],
+        correct: 0,
+        hint: "Sinif secicisi tek bir isaretle baslar.",
+        explanation: ".kart yazimi class=\"kart\" olan tum elemanlari secer."
+      },
+      {
+        id: 2,
+        type: "multiple-choice",
+        question: "Id secicisi CSS'de nasil yazilir?",
+        code: null,
+        options: [".baslik", "#baslik", "baslik", "*baslik"],
+        correct: 1,
+        hint: "Id secicisi kare isareti ile baslar.",
+        explanation: "#baslik yazimi id=\"baslik\" olan elemani secer."
+      },
+      {
+        id: 3,
+        type: "multiple-choice",
+        question:
+          "Ayni anda hem h1 hem p elemanlarini secen kural hangisidir?",
+        code: null,
+        options: ["h1 p", "h1, p", "h1 + p", "h1.p"],
+        correct: 1,
+        hint: "Seciciler arasina virgul konur.",
+        explanation: "h1, p yazimi her iki seciciyi de ayni kurala uygular."
+      },
+      {
+        id: 4,
+        type: "multiple-choice",
+        question:
+          "Fare bir elemanın ustune geldiginde stil uygulamak icin hangi secici kullanilir?",
+        code: null,
+        options: ["h1:active", "h1:hover", "h1:focus", "h1:last"],
+        correct: 1,
+        hint: "Bu durumun Ingilizce adi 'uzerine gelmek' demektir.",
+        explanation:
+          "h1:hover, fare elemanin ustune geldiginde calisan durum secicisidir."
+      },
+      {
+        id: 5,
+        type: "code-fill",
+        question:
+          "class=\"kutu\" olan elemanlarin secicisini tamamlayin:",
+        template: [
+          "&lt;style&gt;",
+          "  .____ {",
+          "    color: teal;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["kutu"],
+        hint: "Nokta zaten sablonda yaziyor; yalnizca sinif adini yaz.",
+        explanation: ".kutu, class niteligi kutu olan tum elemanlari secer."
+      },
+      {
+        id: 6,
+        type: "code-fill",
+        question:
+          "id=\"baslik\" olan elemanin secicisini tamamlayin:",
+        template: [
+          "&lt;style&gt;",
+          "  #____ {",
+          "    color: crimson;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["baslik"],
+        hint: "Kare isareti zaten sablonda yaziyor.",
+        explanation: "#isareti id secicisini belirtir; id sayfada tektir."
+      },
+      {
+        id: 7,
+        type: "predict",
+        question: "Asagidaki kodda metin hangi renkte gorunur?",
+        code: [
+          "<style>",
+          "  p { color: black; }",
+          "  .ozel { color: blue; }",
+          "  #tek { color: green; }",
+          "</style>",
+          "<p class=\"ozel\" id=\"tek\">Metin</p>"
+        ],
+        options: [
+          "Metin siyah olur",
+          "Metin mavi olur",
+          "Metin yesil olur",
+          "Renk secilemez, hata olusur"
+        ],
+        correct: 2,
+        hint: "Id, sinifin onunde gelir.",
+        explanation:
+          "Oncelik sirasi: id > class > etiket. #tek en yuksek oncelige sahip oldugu icin yesil gorunur."
+      },
+      {
+        id: 8,
+        type: "code-fix",
+        question: "Asagidaki CSS kac hatali satir iceriyor?",
+        code: [
+          "<style>",
+          "  kart {",
+          "    color: red;",
+          "  }",
+          "  #tek:",
+          "    background: blue;",
+          "</style>"
+        ],
+        errors: [
+          {
+            line: 2,
+            description: "Sinif secicisinde nokta eksik",
+            fix: ".kart {"
+          },
+          {
+            line: 5,
+            description: "Seciciden sonra { acilmamis",
+            fix: "#tek {"
+          }
+        ],
+        hint: "Sinif nokta, id kare isaretiyle baslar ve kural { } icinde olmalidir.",
+        explanation:
+          ".kart yazilmali ve #tek secicisinden sonra { acilip } ile kapatilmalidir."
+      },
+      {
+        id: 9,
+        type: "style-fix",
+        question:
+          "Sinif secicisindeki ve renk ozelligindeki hatalari duzeltin:",
+        starter: [
+          "<!DOCTYPE html>",
+          "<html>",
+          "<head>",
+          "  <style>",
+          "    kart {",
+          "      color: red;",
+          "    }",
+          "    #bilgi {",
+          "      text-colour: blue;",
+          "    }",
+          "    .kart:hover {",
+          "      background: yellow;",
+          "    }",
+          "  </style>",
+          "</head>",
+          "<body>",
+          "  <div class=\"kart\" id=\"bilgi\">Kutu</div>",
+          "</body>",
+          "</html>"
+        ],
+        requirements: [
+          "Sinif secicisi nokta ile baslamali (.kart)",
+          "Metin rengi 'color' ozelligi ile verilmeli"
+        ],
+        validation: {
+          mustContain: [".kart {", "color: blue"],
+          mustNotContain: ["text-colour"]
+        },
+        hint: "Secici turunu ve renk ozelliginin adini kontrol et.",
+        explanation:
+          "Sinif secicisi nokta ile baslar; renk ozelliginin adi ise color'dir."
+      },
+      {
+        id: 10,
+        type: "code-write",
+        question:
+          "class=\"kutu\" olan elemanlari secip cerceve verin, ustune gelince de arka plani sari olsun:",
+        requirements: [
+          "CSS kodunu <style> icinde yazin",
+          ".kutu sinif secicisi kullanilmali",
+          "border ile cerceve verilmeli",
+          ".kutu:hover kurali ile arka plan sari olmali"
+        ],
+        validation: {
+          mustContain: [
+            "<style>",
+            "</style>",
+            ".kutu",
+            "border",
+            ":hover"
+          ]
+        },
+        hint: "Ilk kural .kutu, ikinci kural .kutu:hover olmali.",
+        explanation:
+          "Sinif secicisi ile eleman secildi, :hover durum secicisi ile fare ustune gelince stil uygulandi."
+      }
+    ],
+    summary: {
+      title: "Ne Öğrendin?",
+      items: [
+        ".class ve #id secicilerinin yazimini",
+        "Grup secicisi (virgul) ile birden fazla elemani secmeyi",
+        ":hover gibi durum secicilerini",
+        "id > class > etiket onceligini"
+      ]
+    }
+  },
+
+  // ==========================================
+  // CSS BOLUMU - SEVİYE 16: "Gorunum ve Konum"
+  // display, position, z-index
+  // ==========================================
+  {
+    id: 16,
+    name: "Gorunum ve Konum",
+    description: "display, position ve katmanlar",
+    icon: "📍",
+    section: "CSS",
+    tags: ["display", "position", "z-index", "overflow", "visibility"],
+    questions: [
+      {
+        id: 1,
+        type: "multiple-choice",
+        question: "display: none ne yapar?",
+        code: null,
+        options: [
+          "Elemani gorunmez yapar ama yerini bos birakir",
+          "Elemani saydam yapar ve yerini korur",
+          "Elemani gorunmez yapar, yer kaplamaz",
+          "Yalnizca metni gizler"
+        ],
+        correct: 2,
+        hint: "Bu ozellik eleman hem gorunmez hem de duzen disi birakir.",
+        explanation:
+          "display: none elemanin yerini tamamen bos birakir; visibility: hidden ise yerini korur."
+      },
+      {
+        id: 2,
+        type: "multiple-choice",
+        question:
+          "Bir elemanin konumunu goreli hale getirmek icin hangi deger kullanilir?",
+        code: null,
+        options: [
+          "position: relative",
+          "position: static",
+          "position: inline",
+          "position: absolute"
+        ],
+        correct: 0,
+        hint: "Konum ayarinda 'goreli' anlamina gelen deger.",
+        explanation:
+          "position: relative ile eleman normal akisindaki yerine gore konumlanir."
+      },
+      {
+        id: 3,
+        type: "multiple-choice",
+        question:
+          "position: absolute ile position: fixed arasindaki fark nedir?",
+        code: null,
+        options: [
+          "fixed ekranin kendisine gore konumlanir, absolute sayfayla birlikte kayar",
+          "Ikisi de tamamen ayni islevdedir",
+          "absolute yalnizca yatay konumda calisir",
+          "fixed yalnizca div elemaninda calisir"
+        ],
+        correct: 0,
+        hint: "Sayfanin ust kisminda sabit kalan menu butonlarini dusun.",
+        explanation:
+          "fixed, ekran sabittir (sayfa kaysa da yerinde kalir); absolute ise en yakin position'li atasina gore konumlanir."
+      },
+      {
+        id: 4,
+        type: "multiple-choice",
+        question:
+          "Ustteki elemanin alttakini ortmesini saglayan ozellik hangisidir?",
+        code: null,
+        options: ["z-index", "order", "layer", "stack"],
+        correct: 0,
+        hint: "Yigin sirasi anlamina gelir.",
+        explanation:
+          "z-index degeri buyuk olan eleman ustte gorunur (position ozelligi gerektirir)."
+      },
+      {
+        id: 5,
+        type: "code-fill",
+        question:
+          "Elemanin goreli konumlanmasi icin position degerini tamamlayin:",
+        template: [
+          "&lt;style&gt;",
+          "  .katman {",
+          "    position: ____;",
+          "    z-index: 10;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["relative"],
+        hint: "Konum ayarinda 'goreli' anlamina gelen deger.",
+        explanation:
+          "position: relative ile eleman normal akisindaki yerine gore konumlanir."
+      },
+      {
+        id: 6,
+        type: "code-fill",
+        question:
+          "Sol kenardan 50 piksel mesafe verin:",
+        template: [
+          "&lt;style&gt;",
+          "  .kart {",
+          "    position: absolute;",
+          "    top: 20px;",
+          "    left: ____;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["50px"],
+        hint: "Soldan olan mesafe 'left' ozelligi ile verilir.",
+        explanation:
+          "top ve left degerleri elemanin ust ve sol kenarindan olan mesafeyi belirler."
+      },
+      {
+        id: 7,
+        type: "predict",
+        question: "Asagidaki kodda 'Ustte' yazisi nerede gorunur?",
+        code: [
+          "<style>",
+          "  .ust { position: relative; }",
+          "  .alt { position: absolute; top: 0; left: 0; }",
+          "</style>",
+          "<div class=\"ust\">",
+          "  <div class=\"alt\">Ustte</div>",
+          "</div>"
+        ],
+        options: [
+          ".ust kutusunun icinde, sol ust koseye yaslanir",
+          "Tarayici penceresinin sol ust kosesine yapisir",
+          "Her iki kutu da normal akista alt alta siralanir",
+          "Sayfada hicbir sey gorunmez"
+        ],
+        correct: 0,
+        hint: "absolute, en yakin 'position' degeri atanmis atasini referans alir.",
+        explanation:
+          ".ust position: relative oldugu icin .alt ona gore konumlanir ve kutunun icindeki sol ust koseye yapismis olur."
+      },
+      {
+        id: 8,
+        type: "code-fix",
+        question: "Asagidaki CSS kac hatali satir iceriyor?",
+        code: [
+          "<style>",
+          "  .bilgi {",
+          "    posotion: absolute;",
+          "    z-index;",
+          "  }",
+          "</style>"
+        ],
+        errors: [
+          {
+            line: 3,
+            description: "position yazim hatasi",
+            fix: "position: absolute;"
+          },
+          {
+            line: 4,
+            description: "z-index icin deger verilmemis",
+            fix: "z-index: 1;"
+          }
+        ],
+        hint: "Konum ve yigin ozelliklerinin yazimina bak.",
+        explanation:
+          "position yazim hatasi ile z-index icin deger eksikligi olmak uzere 2 hata var."
+      },
+      {
+        id: 9,
+        type: "style-fix",
+        question:
+          "Konum ve katman ozelliklerindeki yazim hatalarini duzeltin:",
+        starter: [
+          "<!DOCTYPE html>",
+          "<html>",
+          "<head>",
+          "  <style>",
+          "    .ana {",
+          "      posotion: relative;",
+          "    }",
+          "    .ustte {",
+          "      posotion: absolute;",
+          "      z-indez: 5;",
+          "    }",
+          "  </style>",
+          "</head>",
+          "<body>",
+          "  <div class=\"ana\">",
+          "    <div class=\"ustte\">Bilgi</div>",
+          "  </div>",
+          "</body>",
+          "</html>"
+        ],
+        requirements: [
+          "position yazimi duzeltilmeli",
+          "z-index yazimi duzeltilmeli"
+        ],
+        validation: {
+          mustContain: [
+            "position: relative",
+            "position: absolute",
+            "z-index: 5"
+          ],
+          mustNotContain: ["posotion", "z-indez"]
+        },
+        hint: "Her iki ozelligin de adini harf harf kontrol et.",
+        explanation:
+          "Dogru yazimlar: position ve z-index; ikisi de ayni kuralda kullanilmalidir."
+      },
+      {
+        id: 10,
+        type: "code-write",
+        question:
+          "Sayfanin sag ust kosesinde sabit duran 200 piksel genisliginde ve z-index'i 100 olan bir kutu yazin:",
+        requirements: [
+          "CSS kodunu <style> icinde yazin",
+          "position: fixed kullanilmali",
+          "top: 0 ve right: 0 ile sag ust kose",
+          "width: 200px ve z-index: 100 olmali"
+        ],
+        validation: {
+          mustContain: [
+            "<style>",
+            "</style>",
+            "position: fixed",
+            "top: 0",
+            "right: 0",
+            "width: 200px",
+            "z-index: 100"
+          ]
+        },
+        hint: "fixed konumunda top ve right birlikte kullanilir.",
+        explanation:
+          "position: fixed + top: 0 + right: 0 elemani ekranin sag ust kosesine sabitler."
+      }
+    ],
+    summary: {
+      title: "Ne Öğrendin?",
+      items: [
+        "display: none ile visibility: hidden farkini",
+        "position degerlerini: relative, absolute, fixed",
+        "En yakin konumlu atayi referans almayi",
+        "z-index ile katman sirasi vermeyi"
+      ]
+    }
+  },
+
+  // ==========================================
+  // CSS BOLUMU - SEVİYE 17: "Flexbox Duzeni"
+  // flex kutusu ve hizalama
+  // ==========================================
+  {
+    id: 17,
+    name: "Flexbox Duzeni",
+    description: "Esyalari yan yana dizme ve hizalama",
+    icon: "🧩",
+    section: "CSS",
+    tags: ["display:flex", "justify-content", "align-items", "gap", "flex-direction"],
+    questions: [
+      {
+        id: 1,
+        type: "multiple-choice",
+        question: "Flexbox'i etkinlestiren ozellik hangisidir?",
+        code: null,
+        options: ["display: flex", "flex: 1", "position: flex", "align: flex"],
+        correct: 0,
+        hint: "Bu ozellik kutuya (container) uygulanir.",
+        explanation:
+          "display: flex yazan elemanin cocuklari flex ogeleri olarak dizilir."
+      },
+      {
+        id: 2,
+        type: "multiple-choice",
+        question:
+          "Esyalari ana eksende ortaya hizalamak icin hangi deger kullanilir?",
+        code: null,
+        options: [
+          "align-items: center",
+          "justify-content: center",
+          "align-content: center",
+          "flex-align: center"
+        ],
+        correct: 1,
+        hint: "Varsayilan ana eksendir (yatay).",
+        explanation:
+          "justify-content ana eksende hizalama yapar; center degeriyle ortalanir."
+      },
+      {
+        id: 3,
+        type: "multiple-choice",
+        question: "flex-direction: column neyi degistirir?",
+        code: null,
+        options: [
+          "Esyalarin dikey siralanmasini saglar",
+          "Esyalarin boyutunu buyutur",
+          "Esyalari gizler",
+          "Yalnizca mobil cihazlarda calisir"
+        ],
+        correct: 0,
+        hint: "Ana ekseni yataydan dikeyye cevirir.",
+        explanation: "flex-direction: column ile esyalar alt alta dizilir."
+      },
+      {
+        id: 4,
+        type: "multiple-choice",
+        question: "Flex kutusunda esyalar arasindaki boslugu hangi ozellik verir?",
+        code: null,
+        options: ["margin", "gap", "padding", "space"],
+        correct: 1,
+        hint: "Tum bosluklari tek seferde ayarlayan yeni ozellik.",
+        explanation: "gap, flex ogeleri arasindaki mesafeyi tek komutla verir."
+      },
+      {
+        id: 5,
+        type: "code-fill",
+        question: "Kutuyu flex kutusuna cevirin:",
+        template: [
+          "&lt;style&gt;",
+          "  .satir {",
+          "    display: ____;",
+          "    justify-content: space-between;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["flex"],
+        hint: "Bu ozellik kutuya yazilir, esyaya degil.",
+        explanation:
+          "display: flex ile kutunun cocuklari flex dizilisine gecer."
+      },
+      {
+        id: 6,
+        type: "code-fill",
+        question: "Esyalari dikeyde ortala:",
+        template: [
+          "&lt;style&gt;",
+          "  .kutu {",
+          "    display: flex;",
+          "    align-items: ____;",
+          "    gap: 10px;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["center"],
+        hint: "Karsilikli eksende (cross axis) hizalama yapar.",
+        explanation:
+          "align-items: center esyalari dikeyde ortalar; justify-content ise yatayda hizalar."
+      },
+      {
+        id: 7,
+        type: "predict",
+        question: "Asagidaki kodda iki paragraf nasil dizilir?",
+        code: [
+          "<style>",
+          "  .kutu {",
+          "    display: flex;",
+          "    justify-content: space-between;",
+          "  }",
+          "</style>",
+          "<div class=\"kutu\">",
+          "  <p>Sol</p>",
+          "  <p>Sag</p>",
+          "</div>"
+        ],
+        options: [
+          "Iki paragraf alt alta dizilir",
+          "Iki paragraf yanyana, aralari acik sekilde iki uca yaslanir",
+          "Sadece 'Sag' yazisi gorunur",
+          "Paragraflar ekranin ortasinda ustuste durur"
+        ],
+        correct: 1,
+        hint: "flex varsayilan olarak yatay yonde calisir.",
+        explanation:
+          "justify-content: space-between esyalari ana eksende iki uca yaslar."
+      },
+      {
+        id: 8,
+        type: "code-fix",
+        question: "Asagidaki CSS kac hatali satir iceriyor?",
+        code: [
+          "<style>",
+          "  .kutu {",
+          "    display: flexs;",
+          "    justify-content; center;",
+          "    align-items: center",
+          "  }",
+          "</style>"
+        ],
+        errors: [
+          {
+            line: 3,
+            description: "display: flexs yazim hatasi",
+            fix: "display: flex;"
+          },
+          {
+            line: 4,
+            description: "Iki nokta yerine noktali virgul kullanilmis",
+            fix: "justify-content: center;"
+          },
+          {
+            line: 5,
+            description: "Noktali virgul eksik",
+            fix: "align-items: center;"
+          }
+        ],
+        hint: "Her satirda 'ozellik : deger ;' bicimini ara.",
+        explanation:
+          "display, justify-content ve align-items satirlarinin ucunde de yazim hatasi var."
+      },
+      {
+        id: 9,
+        type: "style-fix",
+        question: "Flex kutusundaki yazim hatalarini duzeltin:",
+        starter: [
+          "<!DOCTYPE html>",
+          "<html>",
+          "<head>",
+          "  <style>",
+          "    .menu {",
+          "      display: flex;",
+          "      justify-contnet: space-around;",
+          "      align-tems: center;",
+          "      gap: 12px;",
+          "    }",
+          "  </style>",
+          "</head>",
+          "<body>",
+          "  <div class=\"menu\">",
+          "    <p>Ana Sayfa</p>",
+          "    <p>Iletisim</p>",
+          "  </div>",
+          "</body>",
+          "</html>"
+        ],
+        requirements: [
+          "justify-content dogru yazilmali",
+          "align-items dogru yazilmali",
+          "display: flex ve gap korunmali"
+        ],
+        validation: {
+          mustContain: [
+            "display: flex",
+            "justify-content: space-around",
+            "align-items: center",
+            "gap: 12px"
+          ],
+          mustNotContain: ["justify-contnet", "align-tems"]
+        },
+        hint: "Ozellik adlarinin yazimini harf harf kontrol et.",
+        explanation:
+          "justify-content ve align-items dogru yazilmalidir; display ve gap zaten dogrudur."
+      },
+      {
+        id: 10,
+        type: "code-write",
+        question:
+          "Yanyana iki kutu yazin: esyalari dikeyde ortalayin, aralarinda 20px bosluk olsun ve her kutu esit genislikte paylasilsin (flex: 1):",
+        requirements: [
+          "CSS kodunu <style> icinde yazin",
+          "display: flex kullanilmali",
+          "align-items: center ile dikey ortlama",
+          "gap: 20px ile bosluk",
+          "Kutulara flex: 1 verilmeli"
+        ],
+        validation: {
+          mustContain: [
+            "<style>",
+            "</style>",
+            "display: flex",
+            "gap: 20px",
+            "flex: 1",
+            "center"
+          ]
+        },
+        hint: "flex: 1 yazilan ogeler kalan genisligi esit paylasir.",
+        explanation:
+          "display: flex + align-items: center + gap: 20px + flex: 1 birlesimi istenen duzeni saglar."
+      }
+    ],
+    summary: {
+      title: "Ne Öğrendin?",
+      items: [
+        "display: flex ile flex kutusu olusturmayi",
+        "justify-content ile ana eksende hizalamayi",
+        "align-items ile karsilikli eksende hizalamayi",
+        "gap ve flex: 1 ile bosluk ve genislik paylasimini"
+      ]
+    }
+  },
+
+  // ==========================================
+  // CSS BOLUMU - SEVİYE 18: "Hareket ve Uyum"
+  // media sorgulari, gecis ve animasyon
+  // ==========================================
+  {
+    id: 18,
+    name: "Hareket ve Uyum",
+    description: "Ekran uyarlamasi, gecis ve animasyon",
+    icon: "🎬",
+    section: "CSS",
+    tags: ["@media", "transition", "transform", "@keyframes"],
+    questions: [
+      {
+        id: 1,
+        type: "multiple-choice",
+        question:
+          "Cihaz ekranina gore farkli stiller uygulamak icin hangi ifade kullanilir?",
+        code: null,
+        options: ["@media", "@screen", "if-css", "respond:"],
+        correct: 0,
+        hint: "Sorgu ifadesi '@' isareti ile baslar.",
+        explanation:
+          "@media (max-width: 600px) gibi sorgularla ekran boyutuna gore stil verilir."
+      },
+      {
+        id: 2,
+        type: "multiple-choice",
+        question:
+          "transition: background 0.3s; kurali ne yapar?",
+        code: null,
+        options: [
+          "Arka plan rengini 0.3 saniyede yumusak degistirir",
+          "Arka plani aninda degistirir",
+          "Sayfayi 0.3 saniye boyunca gizler",
+          "Yeni bir sayfa acar"
+        ],
+        correct: 0,
+        hint: "Gecis (transition) degisimi zamana yayar.",
+        explanation:
+          "transition ozelligi deger degisimini belirtilen sure boyunca yumusak hale getirir."
+      },
+      {
+        id: 3,
+        type: "multiple-choice",
+        question: "transform: rotate(45deg) ne yapar?",
+        code: null,
+        options: [
+          "Elemani 45 derece dondurur",
+          "Elemani 45 piksel kaydirir",
+          "Elemani %45 saydam yapar",
+          "Elemani 45 piksel buyutur"
+        ],
+        correct: 0,
+        hint: "Dondurme, cevirme, olcekleme bu ozellikle yapilir.",
+        explanation:
+          "transform: rotate() elemani belirtilen aci kadar dondurur."
+      },
+      {
+        id: 4,
+        type: "multiple-choice",
+        question: "@keyframes ne icin kullanilir?",
+        code: null,
+        options: [
+          "Kendi animasyonunu tanimlamak icin",
+          "Renk kodlarini saklamak icin",
+          "Sayfa basliklarini duzenlemek icin",
+          "Hata mesajlarini gizlemek icin"
+        ],
+        correct: 0,
+        hint: "Hazir animasyon degil, kendin yazdigın animasyon icin.",
+        explanation:
+          "@keyframes ile animasyon adimlari tanimlanir, animation ile calistirilir."
+      },
+      {
+        id: 5,
+        type: "code-fill",
+        question: "Gecis suresini 0.3 saniye yapin:",
+        template: [
+          "&lt;style&gt;",
+          "  .dugme {",
+          "    transition: background 0.____s;",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["3"],
+        hint: "Ondalik kismi icin tek rakam yaz: 0.3",
+        explanation:
+          "transition suresi saniye cinsinden verilir; 0.3s yarimdan kisa bir suredir."
+      },
+      {
+        id: 6,
+        type: "code-fill",
+        question:
+          "600 pikselden kucuk ekranlar icin medya sorgusunu tamamlayin:",
+        template: [
+          "&lt;style&gt;",
+          "  @media (max-width: ____px) {",
+          "    h1 { font-size: 16px; }",
+          "  }",
+          "&lt;/style&gt;"
+        ],
+        blanks: ["600"],
+        hint: "Sorgu bir piksel degeri ister.",
+        explanation:
+          "@media (max-width: 600px) sorgusu, ekrani 600 pikselden dar olan cihazlarda calisir."
+      },
+      {
+        id: 7,
+        type: "predict",
+        question: "Fare kutunun ustune geldiginde ne olur?",
+        code: [
+          "<style>",
+          "  .kutu {",
+          "    background: red;",
+          "    transition: background 0.5s;",
+          "  }",
+          "  .kutu:hover { background: blue; }",
+          "</style>",
+          "<div class=\"kutu\">Uzerine gel</div>"
+        ],
+        options: [
+          "Kutu aninda maviye doner",
+          "Arka plan yarim saniyede kirmizidan maviye yumusak gecis yapar",
+          "Kutu hic renk degistirmez",
+          "Kutu surekli yanip soner"
+        ],
+        correct: 1,
+        hint: "transition + :hover birlikte kullanildiginda renk degisimi zaman yayilir.",
+        explanation:
+          "transition: background 0.5s sayesinde renk degisimi 0.5 saniyeye yayilir."
+      },
+      {
+        id: 8,
+        type: "code-fix",
+        question: "Asagidaki CSS kac hatali satir iceriyor?",
+        code: [
+          "<style>",
+          "  .kart {",
+          "    transation: all 0.3s;",
+          "    transform: rotete(10deg);",
+          "  }",
+          "  @medya (max-width: 600px) {",
+          "    .kart { width: 100%; }",
+          "  }",
+          "</style>"
+        ],
+        errors: [
+          {
+            line: 3,
+            description: "transition yazim hatasi",
+            fix: "transition: all 0.3s;"
+          },
+          {
+            line: 4,
+            description: "rotate yazim hatasi",
+            fix: "transform: rotate(10deg);"
+          },
+          {
+            line: 6,
+            description: "@media yazim hatasi",
+            fix: "@media (max-width: 600px) {"
+          }
+        ],
+        hint: "Ozellik adlarini ve atif ifadelerini harf harf oku.",
+        explanation:
+          "transition, rotate ve @media ifadelerinin ucunde de yazim hatasi var."
+      },
+      {
+        id: 9,
+        type: "style-fix",
+        question:
+          "Gecis ve ekran sorgusundaki yazim hatalarini duzeltin:",
+        starter: [
+          "<!DOCTYPE html>",
+          "<html>",
+          "<head>",
+          "  <style>",
+          "    .dugme {",
+          "      transation: all 0.3s;",
+          "      backgound: blue;",
+          "    }",
+          "    @medya (max-width: 600px) {",
+          "      .dugme { font-size: 14px; }",
+          "    }",
+          "  </style>",
+          "</head>",
+          "<body>",
+          "  <button class=\"dugme\">Gonder</button>",
+          "</body>",
+          "</html>"
+        ],
+        requirements: [
+          "transition dogru yazilmali",
+          "background dogru yazilmali",
+          "@media dogru yazilmali"
+        ],
+        validation: {
+          mustContain: [
+            "transition: all 0.3s",
+            "background: blue",
+            "@media (max-width: 600px)"
+          ],
+          mustNotContain: ["transation", "backgound", "@medya"]
+        },
+        hint: "Uc ifadenin de yazimini tek tek kontrol et.",
+        explanation:
+          "transition, background ve @media ifadeleri dogru yazilmalidir."
+      },
+      {
+        id: 10,
+        type: "code-write",
+        question:
+          "Ustune gelince 0.4 saniyede donme efekti alan bir kutu yazin; ayrica dar ekranlarda kutu tam gecsin (width: 100%):",
+        requirements: [
+          "CSS kodunu <style> icinde yazin",
+          "transition ile sure verilmeli (0.4s)",
+          ":hover kuralinda transform: rotate(...) kullanilmali",
+          "@media ile dar ekran kurali olmali"
+        ],
+        validation: {
+          mustContain: [
+            "<style>",
+            "</style>",
+            "transition",
+            ":hover",
+            "rotate",
+            "@media",
+            "100%"
+          ]
+        },
+        hint: "Uc ayri kural yazman gerekiyor: normal, :hover ve @media.",
+        explanation:
+          "transition yumusak gecisi, :hover durum degisimini, @media ise ekran uyarlamasini saglar."
+      }
+    ],
+    summary: {
+      title: "Ne Öğrendin?",
+      items: [
+        "@media sorgulari ile ekranlara gore stil vermeyi",
+        "transition ile degisimleri zamana yaymayi",
+        "transform ile dondurme ve olcekleme yapmayi",
+        "@keyframes ile kendi animasyonunu tanimlayabilmeyi"
+      ]
+    }
+  },
 ];
